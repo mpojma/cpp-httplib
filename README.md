@@ -2010,7 +2010,56 @@ Include `httplib.h` before `Windows.h` or include `Windows.h` by defining `WIN32
 > [!NOTE]
 > Windows 8 or lower, Visual Studio 2015 or lower, and Cygwin and MSYS2 including MinGW are neither supported nor tested.
 
-## License
+## Building
+
+### CMake (MinGW64)
+
+The library defaults to header-only mode. To compile as a static or shared library, you must enable `HTTPLIB_COMPILE`.
+
+**Static library (default):**
+```bash
+mkdir -p build
+cd build
+cmake -G "MinGW Makefiles" -DHTTPLIB_SHARED=OFF -DHTTPLIB_COMPILE=ON ..
+cmake --build . --target install
+```
+
+**Shared/Dynamic library:**
+```bash
+mkdir -p build
+cd build
+cmake -G "MinGW Makefiles" -DHTTPLIB_SHARED=ON -DHTTPLIB_COMPILE=ON ..
+cmake --build . --target install
+```
+
+**Notes:**
+- `HTTPLIB_SHARED=OFF` builds a static library (`.a` on Linux/macOS, `.lib` on Windows)
+- `HTTPLIB_SHARED=ON` builds a shared/dynamic library (`.so` on Linux, `.dll` on Windows)
+- `HTTPLIB_COMPILE=ON` is required to split `httplib.h` into a compilable header and source file
+- On Windows, the shared library may need `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` enabled (handled automatically in CMakeLists.txt)
+- After installation, link against `httplib::httplib` or use the installed header and library files
+
+### Meson (MinGW64)
+
+**Static library (default):**
+```bash
+meson setup builddir
+meson compile -C builddir
+```
+
+**Shared/Dynamic library:**
+```bash
+meson setup builddir -Dcompile=true
+meson compile -C builddir
+```
+
+### Header-only (default)
+
+No build required. Simply include `httplib.h` in your project:
+```cpp
+#define CPPHTTPLIB_OPENSSL_SUPPORT
+#include "httplib.h"
+```
 
 MIT license (© 2026 Yuji Hirose)
 
