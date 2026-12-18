@@ -174,6 +174,12 @@ if(CMAKE_SYSTEM_NAME MATCHES "Windows")
 	endif()
 endif()
 
+# Ensure CreateFile2 and CREATEFILE2_EXTENDED_PARAMETERS are available
+# These require _WIN32_WINNT >= Windows 10 (0x0A00)
+if(WIN32)
+	add_definitions(-D_WIN32_WINNT=0x0A00)
+endif()
+
 # Set some variables that are used in-tree and while building based on our options
 set(HTTPLIB_IS_COMPILED ${HTTPLIB_COMPILE})
 set(HTTPLIB_IS_USING_MACOSX_AUTOMATIC_ROOT_CERTIFICATES TRUE)
